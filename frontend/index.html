@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Автобус+Явган Зам Тооцоологч</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body, html { height: 100%; margin: 0; }
+        #app { display: flex; height: 100vh; }
+        .sidebar { width: 350px; background: #f8f9fa; padding: 20px; }
+        .content { flex: 1; height: 100vh; }
+        #map { width: 100%; height: 100vh; }
+        .section { margin-bottom: 20px; }
+        label { font-weight: bold; }
+        input[type="text"] { width: 90%; padding: 6px; margin-top: 4px; }
+        button { padding: 8px 18px; margin-top: 8px; background: #1976d2; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .result { background: #e3f2fd; padding: 9px 13px; border-radius: 7px; margin-top: 14px; }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div class="sidebar">
+        <h2>Маршрут мэдээлэл</h2>
+        <div class="section">
+            <label>Эхлэх цэг (газрын зураг дээр дарна уу)</label>
+            <div><span id="start-coord">-</span></div>
+            <div style="margin-top:6px;">Эхлэх автобусны буудал: <b><span id="start-busstop">-</span></b></div>
+        </div>
+        <div class="section">
+            <label>Төгсөх цэг (газрын зураг дээр дарна уу)</label>
+            <div><span id="end-coord">-</span></div>
+            <div style="margin-top:6px;">Төгсөх автобусны буудал: <b><span id="end-busstop">-</span></b></div>
+        </div>
+        <button id="calc-btn">ЗАМ ТООЦООЛОХ</button>
+        <div id="results" class="result" style="display:none;"></div>
+    </div>
+    <div class="content">
+        <div id="map"></div>
+    </div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
