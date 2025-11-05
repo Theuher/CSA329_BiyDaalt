@@ -1,12 +1,10 @@
 import os
-import json
 import time
 from typing import Tuple, Dict, Any
 
 import requests
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-
 
 app = Flask(__name__)
 CORS(app)
@@ -17,6 +15,7 @@ def health() -> tuple:
     return jsonify({"status": "ok"}), 200
 
 
+# --- Ойрын автобусны буудал (Overpass) ---
 @app.post("/api/nearest-bus-stop")
 def nearest_bus_stop() -> tuple:
     body = request.get_json(silent=True) or {}
@@ -35,12 +34,16 @@ def nearest_bus_stop() -> tuple:
           node["highway"="bus_stop"]({south},{west},{north},{east});
           out center;
         """
-        r = requests.post("https://overpass-api.de/api/interpreter", data=q, timeout=30)
+        r = requests.post(
+            "https://overpass-api.de/api/interpreter",
+            data=q,
+            timeout=30
+        )
         r.raise_for_status()
         return r.json()
 
     try:
-        # Try ~2km, then ~5km if nothing
+        # Эхлээд жижиг радиус (~2км), дараа нь ~5км
         data = query_overpass(0.02)
         elements = data.get("elements", [])
         if not elements:
@@ -59,7 +62,7 @@ def nearest_bus_stop() -> tuple:
         dlon = radians(b[1] - a[1])
         la1 = radians(a[0])
         la2 = radians(b[0])
-        h = sin(dlat/2)**2 + cos(la1) * cos(la2) * sin(dlon/2)**2
+        h = sin(dlat / 2) ** 2 + cos(la1) * cos(la2) * sin(dlon / 2) ** 2
         return 2 * R * atan2(sqrt(h), sqrt(1 - h))
 
     nearest = min(
@@ -70,7 +73,7 @@ def nearest_bus_stop() -> tuple:
     return jsonify({"nearest": nearest}), 200
 
 
-# --- OSRM proxy with simple TTL cache ---
+# --- OSRM proxy + энгийн cache ---
 _cache: Dict[str, Tuple[float, Any]] = {}
 _CACHE_TTL_SECONDS = 300
 
@@ -104,7 +107,7 @@ def osrm_route() -> tuple:
     if not start or not end:
         return jsonify({"error": "start and end are required"}), 400
 
-    # OSRM expects lon,lat order
+    # OSRM нь lon,lat дарааллаар авдаг
     start_lonlat = f"{start[1]},{start[0]}"
     end_lonlat = f"{end[1]},{end[0]}"
 
@@ -127,34 +130,5 @@ def osrm_route() -> tuple:
         return jsonify({"error": "Failed to contact OSRM", "details": str(exc)}), 502
 
 
-# --- Geocoding proxies (Nominatim) ---
-@app.get("/api/geocode")
-def geocode() -> tuple:
-    q = request.args.get("q", "")
-    if not q:
-        return jsonify({"error": "q is required"}), 400
-    params = {"q": q, "format": "json", "limit": 5}
-    try:
-        r = requests.get("https://nominatim.openstreetmap.org/search", params=params, headers={"User-Agent": "biydaalt-app/1.0"}, timeout=20)
-        r.raise_for_status()
-        return jsonify(r.json()), 200
-    except Exception as exc:
-        return jsonify({"error": "Failed to geocode", "details": str(exc)}), 502
-
-
-@app.get("/api/reverse")
-def reverse_geocode() -> tuple:
-    lat = request.args.get("lat")
-    lon = request.args.get("lon")
-    if not lat or not lon:
-        return jsonify({"error": "lat and lon are required"}), 400
-    params = {"lat": lat, "lon": lon, "format": "jsonv2"}
-    try:
-        r = requests.get("https://nominatim.openstreetmap.org/reverse", params=params, headers={"User-Agent": "biydaalt-app/1.0"}, timeout=20)
-        r.raise_for_status()
-        return jsonify(r.json()), 200
-    except Exception as exc:
-        return jsonify({"error": "Failed to reverse geocode", "details": str(exc)}), 502
-
-
-
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5001, debug=True)
