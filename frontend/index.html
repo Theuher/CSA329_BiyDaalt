@@ -6,15 +6,123 @@
     <title>Автобус+Явган Зам Тооцоологч</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
-        body, html { height: 100%; margin: 0; }
-        #app { display: flex; height: 100vh; }
-        .sidebar { width: 350px; background: #f8f9fa; padding: 20px; box-sizing: border-box; }
-        .content { flex: 1; height: 100vh; }
-        #map { width: 100%; height: 100vh; }
-        .section { margin-bottom: 20px; }
-        label { font-weight: bold; }
-        button { padding: 8px 18px; margin-top: 8px; background: #1976d2; color: white; border: none; border-radius: 4px; cursor: pointer; }
-        .result { background: #e3f2fd; padding: 9px 13px; border-radius: 7px; margin-top: 14px; }
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: "Segoe UI", Roboto, sans-serif;
+    background: #f2f4f7;
+    color: #222;
+}
+
+/* App layout */
+#app {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 360px;
+    background: #ffffff;
+    padding: 24px;
+    box-sizing: border-box;
+    border-right: 1px solid #e2e4e6;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+}
+
+.sidebar h2 {
+    margin-top: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 22px;
+}
+
+/* Section styling */
+.section {
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.section:last-child {
+    border-bottom: none;
+}
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 6px;
+    display: inline-block;
+}
+
+/* Highlight coordinates */
+#start-coord,
+#end-coord {
+    font-size: 15px;
+    padding: 4px 0;
+    color: #444;
+}
+
+/* Highlight bus stop name */
+#start-busstop,
+#end-busstop {
+    color: #0d47a1;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #19d279;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #15c029;
+}
+
+/* Result (Highlighted Panel) */
+.result {
+    background: white;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-top: 14px;
+    border: 1px solid #d7e7ff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    font-size: 14px;
+}
+
+.result b {
+    color: #0d47a1;
+}
+
+/* Strong highlight for total time */
+#time-total {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a237e;
+}
+
+/* Map */
+.content {
+    flex: 1;
+    height: 100vh;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
     </style>
 </head>
 <body>

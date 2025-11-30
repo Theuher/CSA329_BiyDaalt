@@ -52,6 +52,7 @@ def nearest_bus_stop() -> tuple:
     except Exception as exc:
         return jsonify({"error": "Failed to query Overpass API", "details": str(exc)}), 502
 
+
     if not elements:
         return jsonify({"nearest": None}), 200
 
