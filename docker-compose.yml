@@ -13,3 +13,4 @@ services:
     restart: unless-stopped
     environment:
       - OSRM_BASE_URL=${OSRM_BASE_URL:-https://router.project-osrm.org}
+      
